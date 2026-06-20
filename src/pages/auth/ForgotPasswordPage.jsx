@@ -67,7 +67,7 @@ export default function ForgotPasswordPage() {
                   type="email"
                   value={email}
                   onChange={(e) => { setEmail(e.target.value); setError('') }}
-                  className={`w-full px-4 py-3 rounded-xl border ${error ? 'border-red-400' : 'border-border'} focus:outline-none focus:border-black transition-colors text-[15px]`}
+                  className={`w-full px-4 py-3 rounded-xl border ${error ? 'border-red-400' : 'border-border'} focus:outline-none focus:border-accent-ink transition-colors text-[15px]`}
                   placeholder="votre@email.com"
                 />
                 {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
@@ -75,7 +75,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-black text-white py-3 rounded-full font-medium flex items-center justify-center gap-2 hover:bg-gray-800 disabled:opacity-50 transition-colors"
+                className="w-full bg-accent-ink text-accent py-3 rounded-full font-medium flex items-center justify-center gap-2 hover:bg-accent-ink/80 disabled:opacity-50 transition-colors"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Envoyer le lien'}
               </button>

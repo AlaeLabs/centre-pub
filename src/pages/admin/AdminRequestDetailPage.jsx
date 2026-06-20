@@ -89,14 +89,14 @@ export default function AdminRequestDetailPage() {
             <div className="border border-border rounded-xl p-5">
               <h3 className="text-xs font-medium text-text-muted uppercase tracking-wider mb-3">Statut</h3>
               <select value={status} onChange={(e) => setStatus(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-black mb-4">
+                className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-accent-ink mb-4">
                 {STATUS_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
               <h3 className="text-xs font-medium text-text-muted uppercase tracking-wider mb-2">Notes internes</h3>
               <textarea value={adminNotes} onChange={(e) => setAdminNotes(e.target.value)} rows={4}
-                className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-black resize-none mb-4" placeholder="Notes internes..." />
+                className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-accent-ink resize-none mb-4" placeholder="Notes internes..." />
               <button onClick={handleSave} disabled={saving}
-                className="w-full flex items-center justify-center gap-2 bg-black text-white py-2.5 rounded-full text-sm font-medium disabled:opacity-50 hover:bg-gray-800 transition-colors">
+                className="w-full flex items-center justify-center gap-2 bg-accent-ink text-accent py-2.5 rounded-full text-sm font-medium disabled:opacity-50 hover:bg-accent-ink/80 transition-colors">
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 Enregistrer
               </button>

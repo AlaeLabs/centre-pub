@@ -68,7 +68,7 @@ export default function AdminPortfolioPage() {
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-[28px]" style={{ fontFamily: 'var(--font-heading)' }}>Portfolio</h1>
           <button onClick={() => openModal()}
-            className="flex items-center gap-2 bg-black text-white px-4 py-2.5 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors">
+            className="flex items-center gap-2 bg-accent-ink text-accent px-4 py-2.5 rounded-full text-sm font-medium hover:bg-accent-ink/80 transition-colors">
             <Plus className="w-4 h-4" /> Ajouter
           </button>
         </div>
@@ -106,12 +106,12 @@ export default function AdminPortfolioPage() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Titre</label>
                   <input type="text" value={form.title} onChange={e => setForm(p => ({...p, title: e.target.value}))}
-                    className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-black" />
+                    className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-accent-ink" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Categorie</label>
                   <select value={form.category} onChange={e => setForm(p => ({...p, category: e.target.value}))}
-                    className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-black">
+                    className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-accent-ink">
                     {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
@@ -119,7 +119,7 @@ export default function AdminPortfolioPage() {
                   <label className="block text-sm font-medium text-gray-700 mb-1">Image</label>
                   <div className="flex gap-3">
                     <input type="text" value={form.image_url} onChange={e => setForm(p => ({...p, image_url: e.target.value}))}
-                      className="flex-1 px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-black" placeholder="URL" />
+                      className="flex-1 px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-accent-ink" placeholder="URL" />
                     <label className="flex items-center gap-2 px-4 py-2.5 bg-bg-alt border border-border rounded-xl text-sm font-medium cursor-pointer hover:bg-bg-alt">
                       <Upload className="w-4 h-4" /> {uploading ? '...' : 'Upload'}
                       <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
@@ -131,7 +131,7 @@ export default function AdminPortfolioPage() {
               <div className="flex justify-end gap-3 mt-6">
                 <button onClick={() => setShowModal(false)} className="px-4 py-2.5 text-sm text-text-muted hover:bg-bg-alt rounded-full">Annuler</button>
                 <button onClick={handleSave} disabled={saving}
-                  className="flex items-center gap-2 bg-black text-white px-5 py-2.5 rounded-full text-sm font-medium disabled:opacity-50 hover:bg-gray-800 transition-colors">
+                  className="flex items-center gap-2 bg-accent-ink text-accent px-5 py-2.5 rounded-full text-sm font-medium disabled:opacity-50 hover:bg-accent-ink/80 transition-colors">
                   {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                   {editing ? 'Enregistrer' : 'Creer'}
                 </button>

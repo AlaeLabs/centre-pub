@@ -107,7 +107,7 @@ export default function LoginPage() {
                 type="email"
                 value={formData.email}
                 onChange={(e) => { setFormData(p => ({...p, email: e.target.value})); setErrors(p => ({...p, email: ''})) }}
-                className={`w-full px-4 py-3 rounded-xl border ${errors.email ? 'border-red-400' : 'border-border'} focus:outline-none focus:border-black transition-colors text-[15px]`}
+                className={`w-full px-4 py-3 rounded-xl border ${errors.email ? 'border-red-400' : 'border-border'} focus:outline-none focus:border-accent-ink transition-colors text-[15px]`}
                 placeholder="votre@email.com"
               />
               {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
@@ -118,7 +118,7 @@ export default function LoginPage() {
                 type="tel"
                 value={formData.phone}
                 onChange={(e) => { setFormData(p => ({...p, phone: e.target.value})); setErrors(p => ({...p, phone: ''})) }}
-                className={`w-full px-4 py-3 rounded-xl border ${errors.phone ? 'border-red-400' : 'border-border'} focus:outline-none focus:border-black transition-colors text-[15px]`}
+                className={`w-full px-4 py-3 rounded-xl border ${errors.phone ? 'border-red-400' : 'border-border'} focus:outline-none focus:border-accent-ink transition-colors text-[15px]`}
                 placeholder="+212 6XXXXXXXX"
               />
               {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
@@ -130,7 +130,7 @@ export default function LoginPage() {
               type={showPassword ? 'text' : 'password'}
               value={formData.password}
               onChange={(e) => { setFormData(p => ({...p, password: e.target.value})); setErrors(p => ({...p, password: ''})) }}
-              className={`w-full px-4 py-3 pr-12 rounded-xl border ${errors.password ? 'border-red-400' : 'border-border'} focus:outline-none focus:border-black transition-colors text-[15px]`}
+              className={`w-full px-4 py-3 pr-12 rounded-xl border ${errors.password ? 'border-red-400' : 'border-border'} focus:outline-none focus:border-accent-ink transition-colors text-[15px]`}
               placeholder="Mot de passe"
             />
             <button
@@ -152,7 +152,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-black text-white py-3 rounded-full font-medium flex items-center justify-center gap-2 hover:bg-gray-800 disabled:opacity-50 transition-colors"
+            className="w-full bg-accent-ink text-accent py-3 rounded-full font-medium flex items-center justify-center gap-2 hover:bg-accent-ink/80 disabled:opacity-50 transition-colors"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Se connecter'}
           </button>

@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
-import heroImg from '../../assets/illustrations/illustration-people-group-lineart.png'
+import heroImg from '../../assets/illustrations/drawing_no_yellow.png'
 import doodleBlobBg from '../../assets/doodles/doodle-blob-bg.svg'
 import Button from '../ui/Button'
 
@@ -21,10 +21,10 @@ export default function Hero() {
     <section className="bg-accent relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 md:px-10 py-24 md:py-32 grid grid-cols-1 md:grid-cols-2 gap-10 items-center min-h-[80vh]">
         <div>
-          <h1 className="text-[clamp(32px,5vw,56px)] leading-tight mb-6 text-accent-ink" style={{ fontFamily: 'var(--font-heading)' }}>
+          <h1 className="text-[clamp(36px,6vw,64px)] leading-[1.1] mb-6 text-accent-ink" style={{ fontFamily: 'var(--font-heading)' }}>
             Bonjour, bienvenue chez Centre Pub
           </h1>
-          <p className="text-[clamp(16px,2.5vw,20px)] text-accent-ink/70 mb-8 max-w-lg" style={{ fontFamily: 'var(--font-body)' }}>
+          <p className="text-[clamp(16px,2.5vw,20px)] text-accent-ink/70 mb-8 max-w-lg leading-relaxed">
             Votre agence de publication & impression au Maroc. De la création graphique à l'impression finale, on gère tout pour vous.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -41,7 +41,7 @@ export default function Hero() {
         </div>
         <div className="relative flex justify-center items-end md:items-center">
           <img src={doodleBlobBg} alt="" className="absolute w-[120%] h-[120%] opacity-20 text-accent-ink pointer-events-none" style={{ top: '-10%', left: '-10%' }} />
-          <img src={heroImg} alt="Centre Pub — équipe" className="relative w-full max-w-[500px] h-auto" />
+          <img src={heroImg} alt="Centre Pub — Création & Design" className="relative w-full max-w-[560px] h-auto drop-shadow-2xl" />
         </div>
       </div>
     </section>

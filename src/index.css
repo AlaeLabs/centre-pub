@@ -32,12 +32,51 @@
   font-weight: 400;
   font-style: normal;
 }
+@font-face {
+  font-family: 'Lumiare';
+  src: url('./assets/fonts/Lumiare.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Nadeko';
+  src: url('./assets/fonts/Nadeko Demo.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Sergia';
+  src: url('./assets/fonts/Sergia.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Nowster Cute';
+  src: url('./assets/fonts/Nowster Cute.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Magic Yellow';
+  src: url('./assets/fonts/Magic Yellow.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Funky Glitz';
+  src: url('./assets/fonts/Funky Glitz.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
 
 :root {
-  --font-heading: 'Libre Baskerville', Georgia, serif;
-  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-heading: 'Lumiare', Georgia, serif;
+  --font-display: 'Nadeko', Georgia, serif;
   --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --font-doodle: 'Study Daily', cursive;
+  --font-doodle: 'Nowster Cute', cursive;
+  --font-fun: 'Funky Glitz', cursive;
+  --font-accent: 'Magic Yellow', cursive;
+  --font-serif: 'Sergia', Georgia, serif;
 
   --color-bg: #FFFFFF;
   --color-bg-alt: #FAFAF7;
@@ -74,6 +113,15 @@ body {
   color: var(--color-text);
 }
 
+/* Rounded corners globally */
+* {
+  border-radius: 16px;
+}
+
+input, select, textarea, button {
+  border-radius: 12px !important;
+}
+
 /* Typewriter cursor blink */
 @keyframes blink {
   0%, 100% { opacity: 1; }
@@ -93,7 +141,7 @@ body {
 }
 ::-webkit-scrollbar-thumb {
   background: var(--color-text-muted);
-  border-radius: 3px;
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-text-muted);
@@ -107,7 +155,7 @@ body {
   font-size: 1.5rem;
   font-weight: 600;
   border: 2px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 16px;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -129,7 +177,7 @@ body {
   background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
   background-size: 200px 100%;
   animation: shimmer 1.5s ease-in-out infinite;
-  border-radius: 8px;
+  border-radius: 16px;
 }
 
 /* Pill button hover transitions */
@@ -141,4 +189,17 @@ body {
 }
 .pill-btn:active {
   transform: translateY(0);
+}
+
+/* Full-bleed illustration section */
+.illustration-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.illustration-section img.illustration-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }

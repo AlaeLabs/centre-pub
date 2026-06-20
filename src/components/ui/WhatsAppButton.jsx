@@ -10,7 +10,7 @@ export default function WhatsAppButton() {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 bg-black hover:bg-gray-800 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-110"
+      className="fixed bottom-6 right-6 z-50 bg-accent-ink hover:bg-accent-ink/80 text-accent w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-110"
       aria-label="Contactez-nous sur WhatsApp"
     >
       <MessageCircle className="w-6 h-6" />

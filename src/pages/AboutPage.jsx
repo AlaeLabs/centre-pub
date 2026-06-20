@@ -123,7 +123,7 @@ export default function AboutPage() {
                 <div
                   key={item.id}
                   onClick={() => setLightbox(item)}
-                  className="group cursor-pointer border border-border rounded-2xl overflow-hidden hover:border-black transition-colors"
+                  className="group cursor-pointer border border-border rounded-2xl overflow-hidden hover:border-accent-ink transition-colors"
                 >
                   <div className="aspect-[4/3] overflow-hidden">
                     <img

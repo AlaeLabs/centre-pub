@@ -8,7 +8,7 @@ export default function ProcessSteps() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
           <div className="max-w-xl">
             <div className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4">Notre processus</div>
-            <h2 className="text-[clamp(28px,5vw,48px)] leading-tight mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
+            <h2 className="text-[clamp(28px,5vw,48px)] leading-tight mb-4" style={{ fontFamily: 'var(--font-display)' }}>
               Comment ça marche
             </h2>
             <p className="text-text-muted text-lg">
@@ -21,7 +21,7 @@ export default function ProcessSteps() {
           {PROCESS_STEPS.map((item, i) => (
             <div key={i} className="border border-border rounded-2xl p-6">
               <span className="text-sm font-medium text-text-muted mb-4 block">{item.step}</span>
-              <h3 className="text-xl mb-3" style={{ fontFamily: 'var(--font-heading)' }}>{item.title}</h3>
+              <h3 className="text-xl mb-3" style={{ fontFamily: 'var(--font-serif)' }}>{item.title}</h3>
               <p className="text-text-muted leading-relaxed text-sm">{item.desc}</p>
             </div>
           ))}

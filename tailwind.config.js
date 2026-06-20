@@ -9,6 +9,9 @@ export default {
         display: ['var(--font-display)'],
         body: ['var(--font-body)'],
         doodle: ['var(--font-doodle)'],
+        fun: ['var(--font-fun)'],
+        accent: ['var(--font-accent)'],
+        serif: ['var(--font-serif)'],
       },
       colors: {
         bg: 'var(--color-bg)',
@@ -19,6 +22,11 @@ export default {
         accent: 'var(--color-accent)',
         'accent-ink': 'var(--color-accent-ink)',
         border: 'var(--color-border)',
+      },
+      borderRadius: {
+        '2xl': '16px',
+        '3xl': '24px',
+        '4xl': '32px',
       },
     },
   },

@@ -4,7 +4,7 @@ export default function ContactSection() {
       <div className="max-w-3xl mx-auto px-5 sm:px-8">
         <div className="mb-12">
           <div className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4">Contact</div>
-          <h2 className="text-[clamp(28px,5vw,48px)] leading-tight mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
+          <h2 className="text-[clamp(28px,5vw,48px)] leading-tight mb-4" style={{ fontFamily: 'var(--font-display)' }}>
             Demandez un devis gratuit
           </h2>
           <p className="text-text-muted text-lg">

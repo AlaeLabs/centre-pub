@@ -71,7 +71,7 @@ export default function AdminServicesPage() {
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-[28px]" style={{ fontFamily: 'var(--font-heading)' }}>Services</h1>
           <button onClick={() => openModal()}
-            className="flex items-center gap-2 bg-black text-white px-4 py-2.5 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors">
+            className="flex items-center gap-2 bg-accent-ink text-accent px-4 py-2.5 rounded-full text-sm font-medium hover:bg-accent-ink/80 transition-colors">
             <Plus className="w-4 h-4" /> Ajouter
           </button>
         </div>
@@ -120,31 +120,31 @@ export default function AdminServicesPage() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Nom</label>
                   <input type="text" value={form.name} onChange={e => setForm(p => ({...p, name: e.target.value}))}
-                    className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-black" />
+                    className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-accent-ink" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
                   <textarea value={form.description} onChange={e => setForm(p => ({...p, description: e.target.value}))} rows={3}
-                    className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-black resize-none" />
+                    className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-accent-ink resize-none" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Categorie</label>
                     <select value={form.category} onChange={e => setForm(p => ({...p, category: e.target.value}))}
-                      className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-black">
+                      className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-accent-ink">
                       {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                     </select>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Delai (jours)</label>
                     <input type="number" min="1" value={form.turnaround_days} onChange={e => setForm(p => ({...p, turnaround_days: Number(e.target.value)}))}
-                      className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-black" />
+                      className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-accent-ink" />
                   </div>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Prix affiche</label>
                   <input type="text" value={form.price_display} onChange={e => setForm(p => ({...p, price_display: e.target.value}))}
-                    className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-black" placeholder="Sur devis" />
+                    className="w-full px-4 py-2.5 rounded-xl border border-border text-sm focus:outline-none focus:border-accent-ink" placeholder="Sur devis" />
                 </div>
                 <div className="flex items-center gap-2">
                   <input type="checkbox" checked={form.is_active} onChange={e => setForm(p => ({...p, is_active: e.target.checked}))} className="rounded" />
@@ -154,7 +154,7 @@ export default function AdminServicesPage() {
               <div className="flex justify-end gap-3 mt-6">
                 <button onClick={() => setShowModal(false)} className="px-4 py-2.5 text-sm text-text-muted hover:bg-bg-alt rounded-full">Annuler</button>
                 <button onClick={handleSave} disabled={saving}
-                  className="flex items-center gap-2 bg-black text-white px-5 py-2.5 rounded-full text-sm font-medium disabled:opacity-50 hover:bg-gray-800 transition-colors">
+                  className="flex items-center gap-2 bg-accent-ink text-accent px-5 py-2.5 rounded-full text-sm font-medium disabled:opacity-50 hover:bg-accent-ink/80 transition-colors">
                   {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                   {editing ? 'Enregistrer' : 'Creer'}
                 </button>

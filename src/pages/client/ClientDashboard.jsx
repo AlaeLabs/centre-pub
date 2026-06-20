@@ -61,7 +61,7 @@ export default function ClientDashboard() {
         {/* Quick action */}
         <Link
           to="/dashboard/new-request"
-          className="inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded-full font-medium hover:bg-gray-800 transition-colors mb-8"
+          className="inline-flex items-center gap-2 bg-accent-ink text-accent px-6 py-3 rounded-full font-medium hover:bg-accent-ink/80 transition-colors mb-8"
         >
           <PlusCircle className="w-5 h-5" />
           Nouvelle demande

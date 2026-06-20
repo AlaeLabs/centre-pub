@@ -7,7 +7,7 @@ export default function PortfolioPreview() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="mb-12">
           <div className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4">Portfolio</div>
-          <h2 className="text-[clamp(28px,5vw,48px)] leading-tight mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
+          <h2 className="text-[clamp(28px,5vw,48px)] leading-tight mb-2" style={{ fontFamily: 'var(--font-display)' }}>
             Nos réalisations
           </h2>
           <Doodle name="squiggle" className="w-32 h-auto text-accent mb-2" />
@@ -19,7 +19,7 @@ export default function PortfolioPreview() {
           {PORTFOLIO_ITEMS.map((item) => (
             <div key={item.id} className="border border-border rounded-2xl p-6 bg-bg hover:border-accent-ink transition-colors">
               <div className="text-xs font-medium text-text-muted uppercase tracking-wider mb-3">{item.category}</div>
-              <h3 className="text-lg font-medium mb-3" style={{ fontFamily: 'var(--font-heading)' }}>{item.client}</h3>
+              <h3 className="text-lg font-medium mb-3" style={{ fontFamily: 'var(--font-serif)' }}>{item.client}</h3>
               <p className="text-text-muted text-sm mb-2"><span className="font-medium text-text">Problème :</span> {item.problem}</p>
               <p className="text-text-muted text-sm mb-3"><span className="font-medium text-text">Solution :</span> {item.solution}</p>
               <div className="inline-flex items-center gap-2 bg-accent-ink text-accent text-xs font-medium px-3 py-1.5 rounded-full">

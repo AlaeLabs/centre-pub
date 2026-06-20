@@ -12,7 +12,7 @@ export default function ServicesPreview() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
           <div className="max-w-xl">
             <div className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4">Nos services</div>
-            <h2 className="text-[clamp(28px,5vw,48px)] leading-tight mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
+            <h2 className="text-[clamp(28px,5vw,48px)] leading-tight mb-4" style={{ fontFamily: 'var(--font-display)' }}>
               Tout ce dont votre marque a besoin
             </h2>
             <p className="text-text-muted text-lg">
@@ -27,7 +27,7 @@ export default function ServicesPreview() {
               className="group block border border-border rounded-2xl p-6 hover:border-accent-ink transition-all bg-bg">
               <div className="text-3xl mb-4">{service.icon}</div>
               <div className="text-xs font-medium text-text-muted uppercase tracking-wider mb-2">{service.category}</div>
-              <h3 className="text-xl mb-2 group-hover:opacity-60 transition-opacity" style={{ fontFamily: 'var(--font-heading)' }}>
+              <h3 className="text-xl mb-2 group-hover:opacity-60 transition-opacity" style={{ fontFamily: 'var(--font-serif)' }}>
                 {service.name}
               </h3>
               <p className="text-text-muted text-sm mb-4">{service.shortDesc}</p>

@@ -7,7 +7,7 @@ export default function PricingPreview() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="mb-12">
           <div className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4">Tarifs</div>
-          <h2 className="text-[clamp(28px,5vw,48px)] leading-tight mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
+          <h2 className="text-[clamp(28px,5vw,48px)] leading-tight mb-4" style={{ fontFamily: 'var(--font-display)' }}>
             Des prix clairs, sans surprises
           </h2>
           <p className="text-text-muted text-lg max-w-xl">
@@ -18,7 +18,7 @@ export default function PricingPreview() {
           {PRICING_PACKAGES.map((pkg, i) => (
             <div key={i} className={`border rounded-2xl p-6 bg-bg ${pkg.popular ? 'border-accent-ink ring-1 ring-accent-ink' : 'border-border'}`}>
               {pkg.popular && <div className="text-xs font-medium bg-accent-ink text-accent px-3 py-1 rounded-full inline-block mb-4">Populaire</div>}
-              <h3 className="text-xl mb-1" style={{ fontFamily: 'var(--font-heading)' }}>{pkg.name}</h3>
+              <h3 className="text-xl mb-1" style={{ fontFamily: 'var(--font-serif)' }}>{pkg.name}</h3>
               <p className="text-text-muted text-sm mb-4">{pkg.description}</p>
               <div className="mb-6">
                 <span className="text-3xl font-medium" style={{ fontFamily: 'var(--font-display)' }}>{pkg.price}</span>

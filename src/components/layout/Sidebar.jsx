@@ -49,7 +49,7 @@ export default function Sidebar({ isAdmin = false }) {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-black text-white'
+                  ? 'bg-accent-ink text-accent'
                   : 'text-text-muted hover:bg-bg-alt hover:text-text'
               }`
             }

@@ -84,12 +84,12 @@ export default function NewRequestPage() {
           {STEPS.map((s, i) => (
             <div key={i} className="flex items-center gap-2 flex-1">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium flex-shrink-0 ${
-                i < step ? 'bg-black text-white' : i === step ? 'bg-black text-white' : 'bg-bg-alt text-text-muted'
+                i < step ? 'bg-accent-ink text-accent' : i === step ? 'bg-accent-ink text-accent' : 'bg-bg-alt text-text-muted'
               }`}>
                 {i < step ? <Check className="w-4 h-4" /> : i + 1}
               </div>
               <span className={`text-xs font-medium hidden sm:block ${i <= step ? 'text-text' : 'text-gray-300'}`}>{s}</span>
-              {i < STEPS.length - 1 && <div className={`flex-1 h-px ${i < step ? 'bg-black' : 'bg-gray-200'}`} />}
+              {i < STEPS.length - 1 && <div className={`flex-1 h-px ${i < step ? 'bg-accent-ink' : 'bg-border'}`} />}
             </div>
           ))}
         </div>
@@ -102,7 +102,7 @@ export default function NewRequestPage() {
                 {services.map((service) => (
                   <button key={service.id} onClick={() => setSelectedService(service)}
                     className={`text-left p-4 rounded-xl border transition-all ${
-                      selectedService?.id === service.id ? 'border-black bg-bg-alt' : 'border-border hover:border-gray-300'
+                      selectedService?.id === service.id ? 'border-accent-ink bg-bg-alt' : 'border-border hover:border-gray-300'
                     }`}>
                     <div className="text-xs text-text-muted uppercase tracking-wider mb-1">{service.category}</div>
                     <div className="font-medium text-sm">{service.name}</div>
@@ -119,12 +119,12 @@ export default function NewRequestPage() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Quantite</label>
                 <input type="number" min="1" value={formData.quantity} onChange={(e) => updateForm('quantity', e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-black text-sm" />
+                  className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-accent-ink text-sm" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Dimensions / Format</label>
                 <select value={formData.dimensions} onChange={(e) => updateForm('dimensions', e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-black text-sm">
+                  className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-accent-ink text-sm">
                   <option value="">Selectionnez un format</option>
                   {FORMAT_OPTIONS.map(f => <option key={f} value={f}>{f}</option>)}
                 </select>
@@ -133,7 +133,7 @@ export default function NewRequestPage() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Dimensions personnalisees</label>
                   <input type="text" value={formData.customDimensions} onChange={(e) => updateForm('customDimensions', e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-black text-sm" placeholder="ex: 250x180mm" />
+                    className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-accent-ink text-sm" placeholder="ex: 250x180mm" />
                 </div>
               )}
               <div>
@@ -142,7 +142,7 @@ export default function NewRequestPage() {
                   {['Papier', 'Digital'].map(type => (
                     <button key={type} onClick={() => updateForm('supportType', type)}
                       className={`flex-1 py-2.5 rounded-xl border text-sm font-medium transition-all ${
-                        formData.supportType === type ? 'border-black bg-black text-white' : 'border-border text-text-muted hover:border-gray-300'
+                        formData.supportType === type ? 'border-accent-ink bg-accent-ink text-accent' : 'border-border text-text-muted hover:border-gray-300'
                       }`}>{type}</button>
                   ))}
                 </div>
@@ -151,7 +151,7 @@ export default function NewRequestPage() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Type de papier</label>
                   <select value={formData.paperType} onChange={(e) => updateForm('paperType', e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-black text-sm">
+                    className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-accent-ink text-sm">
                     <option value="couche">Couche</option>
                     <option value="offset">Offset</option>
                     <option value="carton">Carton</option>
@@ -161,7 +161,7 @@ export default function NewRequestPage() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Format numerique</label>
                   <select value={formData.digitalFormat} onChange={(e) => updateForm('digitalFormat', e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-black text-sm">
+                    className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-accent-ink text-sm">
                     <option value="PDF">PDF</option>
                     <option value="JPEG">JPEG</option>
                     <option value="PSD">PSD Source</option>
@@ -175,7 +175,7 @@ export default function NewRequestPage() {
                     <button key={level} onClick={() => updateForm('urgency', level)}
                       className={`flex-1 py-2.5 rounded-xl border text-sm font-medium transition-all ${
                         formData.urgency === level
-                          ? level === 'Tres urgent' ? 'border-red-500 bg-red-50 text-red-700' : level === 'Urgent' ? 'border-amber-500 bg-amber-50 text-amber-700' : 'border-black bg-black text-white'
+                          ? level === 'Tres urgent' ? 'border-red-500 bg-red-50 text-red-700' : level === 'Urgent' ? 'border-amber-500 bg-amber-50 text-amber-700' : 'border-accent-ink bg-accent-ink text-accent'
                           : 'border-border text-text-muted hover:border-gray-300'
                       }`}>{level}</button>
                   ))}
@@ -184,7 +184,7 @@ export default function NewRequestPage() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Notes supplementaires</label>
                 <textarea value={formData.notes} onChange={(e) => updateForm('notes', e.target.value)} rows={3}
-                  className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-black text-sm resize-none" placeholder="Instructions speciales..." />
+                  className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-accent-ink text-sm resize-none" placeholder="Instructions speciales..." />
               </div>
             </div>
           )}
@@ -196,7 +196,7 @@ export default function NewRequestPage() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">Date de livraison souhaitee</label>
                 <input type="date" value={formData.preferredDate} onChange={(e) => updateForm('preferredDate', e.target.value)}
                   min={new Date().toISOString().split('T')[0]}
-                  className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-black text-sm" />
+                  className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-accent-ink text-sm" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">Creneau horaire</label>
@@ -204,7 +204,7 @@ export default function NewRequestPage() {
                   {TIME_SLOTS.map(slot => (
                     <button key={slot} onClick={() => updateForm('preferredTimeSlot', slot)}
                       className={`flex-1 py-3 rounded-xl border text-sm font-medium transition-all ${
-                        formData.preferredTimeSlot === slot ? 'border-black bg-black text-white' : 'border-border text-text-muted hover:border-gray-300'
+                        formData.preferredTimeSlot === slot ? 'border-accent-ink bg-accent-ink text-accent' : 'border-border text-text-muted hover:border-gray-300'
                       }`}>{slot}</button>
                   ))}
                 </div>
@@ -218,7 +218,7 @@ export default function NewRequestPage() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Nom de l'entreprise (optionnel)</label>
                 <input type="text" value={formData.companyName} onChange={(e) => updateForm('companyName', e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-black text-sm" placeholder="Nom de votre societe" />
+                  className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-accent-ink text-sm" placeholder="Nom de votre societe" />
               </div>
               <div className="bg-bg-alt rounded-xl p-5 space-y-3">
                 <h3 className="font-medium text-sm mb-3">Resume</h3>
@@ -254,12 +254,12 @@ export default function NewRequestPage() {
           </button>
           {step < 3 ? (
             <button onClick={() => setStep(step + 1)} disabled={!canProceed()}
-              className="flex items-center gap-2 bg-black text-white px-6 py-2.5 rounded-full text-sm font-medium disabled:opacity-50 hover:bg-gray-800 transition-colors">
+              className="flex items-center gap-2 bg-accent-ink text-accent px-6 py-2.5 rounded-full text-sm font-medium disabled:opacity-50 hover:bg-accent-ink/80 transition-colors">
               Suivant <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
             <button onClick={handleSubmit} disabled={submitting}
-              className="flex items-center gap-2 bg-black text-white px-6 py-2.5 rounded-full text-sm font-medium disabled:opacity-50 hover:bg-gray-800 transition-colors">
+              className="flex items-center gap-2 bg-accent-ink text-accent px-6 py-2.5 rounded-full text-sm font-medium disabled:opacity-50 hover:bg-accent-ink/80 transition-colors">
               {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <><CheckCircle2 className="w-4 h-4" /> Soumettre</>}
             </button>
           )}

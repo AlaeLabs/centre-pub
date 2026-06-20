@@ -4,7 +4,7 @@ export default function CtaSection() {
   return (
     <section className="bg-accent-ink py-20 md:py-32">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 text-center">
-        <h2 className="text-accent text-[clamp(28px,5vw,48px)] leading-tight mb-6" style={{ fontFamily: 'var(--font-heading)' }}>
+        <h2 className="text-accent text-[clamp(28px,5vw,48px)] leading-tight mb-6" style={{ fontFamily: 'var(--font-display)' }}>
           Prêt à lancer votre projet ?
         </h2>
         <p className="text-text-muted text-lg mb-10 max-w-xl mx-auto">

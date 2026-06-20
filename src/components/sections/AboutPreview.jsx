@@ -11,7 +11,7 @@ export default function AboutPreview() {
               <Doodle name="circle-highlight" className="absolute -top-4 -left-6 w-[110%] h-auto text-accent opacity-40" />
               <div className="text-xs font-medium text-text-muted uppercase tracking-wider mb-4 relative">À propos</div>
             </div>
-            <h2 className="text-[clamp(28px,5vw,48px)] leading-tight mb-6" style={{ fontFamily: 'var(--font-heading)' }}>
+            <h2 className="text-[clamp(28px,5vw,48px)] leading-tight mb-6" style={{ fontFamily: 'var(--font-display)' }}>
               On transforme vos idées en supports concrets
             </h2>
             <p className="text-text-muted text-lg leading-relaxed mb-4">

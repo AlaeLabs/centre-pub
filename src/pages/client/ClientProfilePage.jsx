@@ -42,7 +42,7 @@ export default function ClientProfilePage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
             <input type="text" value={formData.full_name} onChange={(e) => { setFormData(p => ({...p, full_name: e.target.value})); setErrors(p => ({...p, full_name: ''})) }}
-              className={`w-full px-4 py-2.5 rounded-xl border ${errors.full_name ? 'border-red-400' : 'border-border'} focus:outline-none focus:border-black text-sm`} />
+              className={`w-full px-4 py-2.5 rounded-xl border ${errors.full_name ? 'border-red-400' : 'border-border'} focus:outline-none focus:border-accent-ink text-sm`} />
             {errors.full_name && <p className="text-red-500 text-xs mt-1">{errors.full_name}</p>}
           </div>
           <div>
@@ -52,16 +52,16 @@ export default function ClientProfilePage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Telephone</label>
             <input type="tel" value={formData.phone} onChange={(e) => { setFormData(p => ({...p, phone: e.target.value})); setErrors(p => ({...p, phone: ''})) }}
-              className={`w-full px-4 py-2.5 rounded-xl border ${errors.phone ? 'border-red-400' : 'border-border'} focus:outline-none focus:border-black text-sm`} placeholder="+212 6XXXXXXXX" />
+              className={`w-full px-4 py-2.5 rounded-xl border ${errors.phone ? 'border-red-400' : 'border-border'} focus:outline-none focus:border-accent-ink text-sm`} placeholder="+212 6XXXXXXXX" />
             {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Nom de l'entreprise</label>
             <input type="text" value={formData.company_name} onChange={(e) => setFormData(p => ({...p, company_name: e.target.value}))}
-              className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-black text-sm" placeholder="Optionnel" />
+              className="w-full px-4 py-2.5 rounded-xl border border-border focus:outline-none focus:border-accent-ink text-sm" placeholder="Optionnel" />
           </div>
           <button type="submit" disabled={loading}
-            className="flex items-center gap-2 bg-black text-white px-6 py-2.5 rounded-full text-sm font-medium disabled:opacity-50 hover:bg-gray-800 transition-colors">
+            className="flex items-center gap-2 bg-accent-ink text-accent px-6 py-2.5 rounded-full text-sm font-medium disabled:opacity-50 hover:bg-accent-ink/80 transition-colors">
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Enregistrer
           </button>
