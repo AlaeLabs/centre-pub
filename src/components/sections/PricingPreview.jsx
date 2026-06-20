@@ -21,7 +21,7 @@ export default function PricingPreview() {
               <h3 className="text-xl mb-1" style={{ fontFamily: 'var(--font-serif)' }}>{pkg.name}</h3>
               <p className="text-text-muted text-sm mb-4">{pkg.description}</p>
               <div className="mb-6">
-                <span className="text-3xl font-medium" style={{ fontFamily: 'var(--font-display)' }}>{pkg.price}</span>
+                <span className="text-3xl font-medium stat-number">{pkg.price}</span>
                 {pkg.period && <span className="text-text-muted text-sm ml-1">/ {pkg.period}</span>}
               </div>
               <ul className="space-y-2 mb-6">

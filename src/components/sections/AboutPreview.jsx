@@ -23,7 +23,7 @@ export default function AboutPreview() {
             <div className="flex gap-12">
               {[{ value: '500+', label: 'Projets réalisés' }, { value: '10+', label: "Années d'expérience" }, { value: '200+', label: 'Clients fidèles' }].map((stat, i) => (
                 <div key={i}>
-                  <div className="text-3xl font-medium" style={{ fontFamily: 'var(--font-display)' }}>{stat.value}</div>
+                  <div className="text-3xl font-medium stat-number">{stat.value}</div>
                   <div className="text-text-muted text-sm mt-1">{stat.label}</div>
                 </div>
               ))}

@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
+import { Component } from 'react'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { ThemeProvider } from './context/ThemeContext'
 
@@ -27,6 +28,31 @@ import AdminServicesPage from './pages/admin/AdminServicesPage'
 import AdminPortfolioPage from './pages/admin/AdminPortfolioPage'
 
 import LoadingSpinner from './components/ui/LoadingSpinner'
+
+class ErrorBoundary extends Component {
+  constructor(props) {
+    super(props)
+    this.state = { hasError: false, error: null }
+  }
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error }
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ padding: 40, fontFamily: 'sans-serif', maxWidth: 600, margin: '80px auto', textAlign: 'center' }}>
+          <h1 style={{ fontSize: 24, marginBottom: 12 }}>Quelque chose s'est mal passe</h1>
+          <p style={{ color: '#666', marginBottom: 20 }}>{this.state.error?.message || 'Erreur inconnue'}</p>
+          <button onClick={() => { this.setState({ hasError: false }); window.location.href = '/' }}
+            style={{ padding: '10px 24px', borderRadius: 12, border: 'none', background: '#000', color: '#FFD400', cursor: 'pointer', fontSize: 14 }}>
+            Retour a l'accueil
+          </button>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
 
 function ProtectedRoute({ children, requiredRole }) {
   const { user, profile, loading } = useAuth()
@@ -77,6 +103,7 @@ function AppRoutes() {
 
 export default function App() {
   return (
+    <ErrorBoundary>
     <BrowserRouter>
       <ThemeProvider>
       <AuthProvider>
@@ -101,5 +128,6 @@ export default function App() {
       </AuthProvider>
       </ThemeProvider>
     </BrowserRouter>
+    </ErrorBoundary>
   )
 }

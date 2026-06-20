@@ -61,7 +61,7 @@ export default function AdminDashboard() {
           ].map((stat, i) => (
             <div key={i} className="border border-border rounded-xl p-5">
               <stat.icon className="w-5 h-5 text-text-muted mb-3" />
-              <div className="text-2xl font-medium" style={{ fontFamily: 'var(--font-heading)' }}>{stat.value}</div>
+              <div className="text-2xl font-medium stat-number">{stat.value}</div>
               <div className="text-sm text-text-muted">{stat.label}</div>
             </div>
           ))}

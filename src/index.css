@@ -113,6 +113,12 @@ body {
   color: var(--color-text);
 }
 
+/* Ensure numbers never render as boxes from decorative fonts */
+.stat-number {
+  font-family: var(--font-body) !important;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Rounded corners globally */
 * {
   border-radius: 16px;

@@ -9,30 +9,42 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Get initial session
+    let cancelled = false
+
     supabase.auth.getSession().then(({ data: { session } }) => {
+      if (cancelled) return
       setUser(session?.user ?? null)
       if (session?.user) {
         fetchProfile(session.user.id)
       } else {
         setLoading(false)
       }
+    }).catch(() => {
+      if (cancelled) return
+      setLoading(false)
     })
 
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        setUser(session?.user ?? null)
-        if (session?.user) {
-          await fetchProfile(session.user.id)
-        } else {
-          setProfile(null)
-          setLoading(false)
+    let subscription
+    try {
+      const result = supabase.auth.onAuthStateChange(
+        async (event, session) => {
+          if (cancelled) return
+          setUser(session?.user ?? null)
+          if (session?.user) {
+            await fetchProfile(session.user.id)
+          } else {
+            setProfile(null)
+            setLoading(false)
+          }
         }
-      }
-    )
+      )
+      subscription = result?.data?.subscription
+    } catch {}
 
-    return () => subscription.unsubscribe()
+    return () => {
+      cancelled = true
+      subscription?.unsubscribe?.()
+    }
   }, [])
 
   async function fetchProfile(userId) {
@@ -43,8 +55,24 @@ export function AuthProvider({ children }) {
         .eq('id', userId)
         .single()
 
-      if (error) throw error
-      setProfile(data)
+      if (error || !data) {
+        // Demo mode: create a default profile on first login
+        const currentUser = user || { id: userId }
+        const meta = currentUser.user_metadata || {}
+        const defaultProfile = {
+          id: userId,
+          full_name: meta.full_name || 'Utilisateur démo',
+          role: 'client',
+        }
+        const { data: inserted } = await supabase
+          .from('profiles')
+          .insert(defaultProfile)
+          .select()
+          .single()
+        setProfile(inserted || defaultProfile)
+      } else {
+        setProfile(data)
+      }
     } catch (err) {
       console.error('Error fetching profile:', err)
     } finally {

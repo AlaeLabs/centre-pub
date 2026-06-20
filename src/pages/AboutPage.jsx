@@ -58,8 +58,7 @@ export default function AboutPage() {
             ].map((stat, i) => (
               <div key={i} className="text-center">
                 <div
-                  className="text-3xl md:text-4xl font-medium mb-1"
-                  style={{ fontFamily: 'var(--font-display)' }}
+                  className="text-3xl md:text-4xl font-medium mb-1 stat-number"
                 >
                   {stat.value}
                 </div>
